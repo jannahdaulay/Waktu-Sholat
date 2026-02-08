@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>History Checklist</title>
+  <script src="chart.min.js"></script>
+  <script src="/eel.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+   
+  </style>
+</head>
+<body>
+<div id="container">
+  <h1>History Checklist Ibadah</h1>
+  <!-- Navigasi -->
+    <nav class="nav-menu">
+      <a href="index.html">Home</a>
+      <a href="history.html" class="active">History Ibadah</a>
+      <a href="dzikir.html">Dzikir</a>
+      <a href="quran.html">Al-Qur'an</a>
+    </nav>
+  <canvas id="chartIbadah"></canvas>
+  <div id="historyTable"></div>
+  <footer><a href="index.html">Kembali</a></footer>
+</div>
+
+<script>
+async function loadHistory(){
+  const data = await eel.load_history()();
+  const tableBox = document.getElementById("historyTable");
+
+  // ambil semua jenis ibadah (dari entry pertama)
+  const ibadahKeys = Object.keys(Object.values(data)[0][0]);
+
+  // header tabel
+  let html = "<table><thead><tr><th>Tanggal</th>";
+  html += ibadahKeys.map(k=>`<th>${k}</th>`).join("") + "</tr></thead><tbody>";
+
+  // isi tabel (satu baris per tanggal)
+  for(const [tgl, items] of Object.entries(data)){
+    // gabungkan semua entry jadi satu (kalau ada 1 → tetap 1)
+    const merged = {};
+    ibadahKeys.forEach(k=>{
+      merged[k] = items.some(it => it[k] === 1) ? 1 : 0;
+    });
+
+    html += `<tr><td>${tgl}</td>`;
+    html += ibadahKeys.map(k=>`<td>${merged[k] ? "✅" : "❌"}</td>`).join("");
+    html += "</tr>";
+  }
+  html += "</tbody></table>";
+  tableBox.innerHTML = html;
+
+  // grafik jumlah checklist per tanggal
+  const labels = Object.keys(data);
+  const values = labels.map(t=>{
+    const merged = {};
+    ibadahKeys.forEach(k=>{
+      merged[k] = data[t].some(it => it[k] === 1) ? 1 : 0;
+    });
+    return Object.values(merged).filter(v=>v===1).length;
+  });
+
+  new Chart(document.getElementById("chartIbadah"),{
+    type:'line',
+    data:{
+      labels,
+      datasets:[{
+        label:"Jumlah Ibadah",
+        data:values,
+        borderColor:"blue",
+        backgroundColor:"rgba(0,0,255,.1)",
+        fill:true,
+        tension:.3
+      }]
+    }
+  });
+}
+loadHistory();
+</script>
+</body>
+</html>

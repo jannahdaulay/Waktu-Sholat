@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aplikasi Jadwal Sholat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Judul -->
+    <h1>Aplikasi Jadwal Sholat</h1>
+
+    <!-- Navigasi -->
+    <nav class="nav-menu">
+      <a href="index.html" class="active">Home</a>
+      <a href="history.html">History Ibadah</a>
+      <a href="dzikir.html">Dzikir</a>
+      <a href="quran.html">Al-Qur'an</a>
+    </nav>
+
+    <!-- Input kota -->
+     <div class="card city-form">
+      <input type="text" id="cityInput" placeholder="Masukkan nama kota (contoh: Medan)" />
+      <button id="btnFetch">Ambil Jadwal</button>
+    </div>
+
+    <!-- Hasil jadwal -->
+<div class="card">
+  <h2>Jadwal Sholat</h2>
+  <pre id="jadwalText">Belum ada jadwal.</pre>
+</div>
+
+<!-- Checklist ibadah -->
+<div class="card checklist-card">
+  <h2>Checklist Ibadah Harian</h2>
+  <div id="checklistItems"></div>
+  <button id="btnSaveChecklist">Simpan Checklist</button>
+</div>
+
+    <!-- Audio adzan -->
+    <audio id="adzanAudio" src="adzan.mp3" preload="auto"></audio>
+
+    <!-- Footer -->
+    <footer>
+      &copy; 2025 Nurjannah Dly
+    </footer>
+  </div>
+
+  <script type="text/javascript" src="/eel.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

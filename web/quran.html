@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Al-Qur'an</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="/eel.js"></script>
+    <script src="quran.js" defer></script>
+
+    <style>
+        /* Tambahan styling khusus untuk halaman Qur'an */
+
+        .surah-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 15px;
+        }
+
+        .surah-item {
+            background: var(--card);
+            padding: 16px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid #e5e7eb;
+            cursor: pointer;
+            transition: 0.25s;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .surah-item:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        #ayat-container {
+            margin-top: 20px;
+        }
+
+        .ayat-item {
+            padding: 18px;
+            background: #f9fafb;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius);
+            margin-bottom: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .ayat-item .arabic {
+            font-size: 26px;
+            text-align: right;
+            margin-bottom: 10px;
+            line-height: 1.8;
+            font-weight: 600;
+        }
+
+        .ayat-item .latin {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .ayat-item .translation {
+            font-size: 15px;
+            color: var(--text);
+        }
+
+        #btnBack {
+            padding: 10px 16px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: 0.25s;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        #btnBack:hover {
+            background: #7FAFD9;
+        }
+    </style>
+</head>
+
+<body>
+<div id="container">
+
+    <!-- Navigasi -->
+    <div class="nav-menu">
+        <a href="index.html">Beranda</a>
+        <a href="history.html">History Ibadah</a>
+        <a href="dzikir.html">Dzikir</a>
+        <a class="active" href="quran.html">Al-Qur'an</a>
+    </div>
+
+    <h1>Al-Qur'an</h1>
+
+    <!-- LIST SURAH -->
+    <div id="surah-list" class="surah-list"></div>
+
+    <!-- TAMPILAN AYAT -->
+    <div id="ayat-view" style="display:none;">
+        <button id="btnBack" onclick="backToList()">← Kembali</button>
+        <h2 id="surah-title" style="margin-top:10px;"></h2>
+        <div id="ayat-container"></div>
+    </div>
+
+</div>
+
+<footer>
+    © 2025 Jadwal Sholat App
+</footer>
+
+</body>
+</html>
