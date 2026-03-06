@@ -4,6 +4,7 @@ import os
 import requests
 import datetime
 from modules.quran import load_quran
+from modules.reminder import setup_reminders
 
 BASE_URL = "https://api.myquran.id/v2/sholat/jadwal/{id_kota}/{tahun}/{bulan}/{tanggal}"
 CHECKLIST_FILE = "checklist.json"
@@ -25,7 +26,8 @@ DEFAULT_CHECKLIST = [
 def setup_reminder(jadwal):
     try:
         print("DEBUG setup_reminder dipanggil dengan:", jadwal)
-        # Bisa tambahkan logika scheduler / notifikasi
+        # Setup reminder untuk setiap waktu sholat
+        setup_reminders(jadwal)
         return {"status": True, "msg": "Reminder berhasil diset"}
     except Exception as e:
         print("Error setup_reminder:", e)
